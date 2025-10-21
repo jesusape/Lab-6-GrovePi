@@ -16,13 +16,15 @@ setText("")
 while True:
   try:
     # TODO:read distance value from Ultrasonic Ranger and print distance on LCD
-  
-
-    # TODO: read threshold from potentiometer
-
-    
+    distance=grovepi.ultrasonicRead(ultrasonic_ranger)
+  # TODO: read threshold from potentiometer
+    potent = grovepi.analogRead(potentiometer)
+    threshold=int((float(potent)/1023)*517)
     # TODO: format LCD text according to threshhold
-  
-    
+    if distance<threshold:
+      setText_norefresh(str(threshold)+"cm OBJ PRES \n" +str(distance) + "cm")
+    else:
+      setText_norefresh(str(threshold)+"cm          \n" +str(distance)+ "cm") 
+
   except IOError:
     print("Error")
