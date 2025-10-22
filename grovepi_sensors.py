@@ -1,3 +1,5 @@
+#Jesus Peralta-Estrada
+#Ruben Chavarria
 import sys
 sys.path.append('~/Dexter/GrovePi/Software/Python')
 import time
